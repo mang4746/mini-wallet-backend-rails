@@ -1,8 +1,9 @@
 class HealthController < ApplicationController
   def index
-    render json: {
-      status: "ok",
-      message: "MiniWallet API en ejecución"
-    }
+    response = HttpResponse.success(
+        message: "MiniWallet API en ejecución",
+        status: :ok,
+      )
+    render_response(response, :ok)
   end
 end

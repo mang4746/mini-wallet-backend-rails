@@ -7,19 +7,22 @@ class Auth::RegistrationsController < ApplicationController
     if user.save
       token = JsonWebToken.encode(user_id: user.id)
 
-      render json: {
+      response = HttpResponse.success(
         message: "Usuario creado correctamente",
-        token: token,
-        user: {
-          id: user.id,
-          email: user.email,
-          username: user.username,
-          first_name: user.first_name,
-          last_name: user.last_name
+        status: :created,
+        data: {
+          token: token,
+          user: user.slice(:id, :email, :username, :first_name, :last_name)
         }
-      }, status: :created
+      )
+      render_response(response, :created)
     else
-      render json: { errors: user.errors.full_messages }, status: :unprocessable_entity
+      response = HttpResponse.error(
+        message: "Error de validación",
+        errors: user.errors.full_messages,
+        status: :unprocessable_entity
+      )
+      render_response(response, :unprocessable_entity)
     end
   end
 

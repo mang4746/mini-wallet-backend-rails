@@ -2,20 +2,29 @@ class Auth::SessionsController < ApplicationController
   skip_before_action :authorize_request, only: :create
   
   def create
-    # user = User.find_by(email: params[:email])
+    # userDb = User.find_by(email: params[:email])
     
-    login = params[:login]
-    user = User.find_by(email: login) || User.find_by(username: login)
+    user = params[:user]
+    userDb = User.find_by(email: user) || User.find_by(username: user)
 
-    if user&.authenticate(params[:password])
-      token = JsonWebToken.encode(user_id: user.id)
+    if userDb&.authenticate(params[:password])
+      token = JsonWebToken.encode(user_id: userDb.id)
 
-      render json: {
+      response = HttpResponse.success(
         message: "Login correcto",
-        token: token
-      }, status: :ok
+        status: :ok,
+        data: {
+          token: token,
+        }
+      )
+      render_response(response, :ok)
     else
-      render json: { error: "Email o Contraseña invalidos" }, status: :unauthorized
+      response = HttpResponse.error(
+        message: "Email o Contraseña invalidos",
+        errors: nil,
+        status: :unauthorized
+      )
+      render_response(response, :unauthorized)
     end
   end
 end

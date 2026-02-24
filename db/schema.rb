@@ -10,20 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_24_150755) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_24_154650) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "users", force: :cascade do |t|
-    t.date "birth_date"
+    t.date "birth_date", null: false
     t.datetime "created_at", null: false
-    t.string "email"
-    t.string "first_name"
-    t.string "last_name"
-    t.string "password_digest"
+    t.string "email", limit: 255, null: false
+    t.string "first_name", limit: 100, null: false
+    t.string "last_name", limit: 100, null: false
+    t.string "password_digest", limit: 255, null: false
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
-    t.string "username"
+    t.string "username", limit: 50, null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 end
