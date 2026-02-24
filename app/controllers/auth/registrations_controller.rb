@@ -13,6 +13,7 @@ class Auth::RegistrationsController < ApplicationController
         user: {
           id: user.id,
           email: user.email,
+          username: user.username,
           first_name: user.first_name,
           last_name: user.last_name
         }
@@ -27,6 +28,7 @@ class Auth::RegistrationsController < ApplicationController
   def user_params
     params.permit(
       :email,
+      :username,
       :password,
       :password_confirmation,
       :first_name,
