@@ -4,6 +4,7 @@ class User < ApplicationRecord
   # Relaciones
   has_many :wallets, dependent: :destroy
   has_many :currencies, through: :wallets
+  has_many :currency_exchanges, dependent: :destroy
 
   # Callbacks
   before_validation :generate_username, on: :create

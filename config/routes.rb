@@ -25,4 +25,19 @@ Rails.application.routes.draw do
   # Wallets
   resources :wallets, only: [:index, :show]
 
+  # Exchanges
+  namespace :exchange do
+    resources :exchanges, only: [:create] do
+      member do
+        patch :confirm
+        patch :reject
+      end
+    end
+  end
+
+  # namespace :exchange do
+  #   resources :exchanges, only: [:create]
+  #   patch "exchanges/:id/confirm", to: "exchanges#confirm"
+  #   patch "exchanges/:id/reject", to: "exchanges#reject"
+  # end
 end
