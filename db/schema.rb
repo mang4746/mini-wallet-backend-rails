@@ -22,7 +22,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_26_170628) do
     t.integer "precision", default: 2, null: false
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_currencies_on_code", unique: true
-    t.check_constraint "currency_type::text = ANY (ARRAY['FIAT'::character varying, 'CRYPTO'::character varying]::text[])", name: "currency_type_check"
+    t.check_constraint "currency_type::text = ANY (ARRAY['FIAT'::character varying::text, 'CRYPTO'::character varying::text])", name: "currency_type_check"
   end
 
   create_table "currency_exchanges", force: :cascade do |t|

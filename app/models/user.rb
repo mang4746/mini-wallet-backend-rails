@@ -8,7 +8,6 @@ class User < ApplicationRecord
 
   # Callbacks
   before_validation :generate_username, on: :create
-  after_create :create_initial_wallets
 
   # Enums
   enum :status, { active: 0, suspended: 1, blocked: 2 }
@@ -51,18 +50,4 @@ class User < ApplicationRecord
     self.username = candidate
   end
 
-  # Creación automática de las wallets
-  def create_initial_wallets
-    required_codes = %w[USD CLP BTC USDC USDT]
-
-    currencies = Currency.where(code: required_codes)
-
-    currencies.find_each do |currency|
-      Wallet.create!(
-        user: self,
-        currency: currency,
-        balance: 0
-      )
-    end
-  end
 end

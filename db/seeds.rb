@@ -9,9 +9,9 @@
 #   end
 
 # Eliminar registros anteriores
-Currency.delete_all
-Wallet.delete_all
-User.delete_all
+# Currency.delete_all
+# Wallet.delete_all
+# User.delete_all
 
 # Seed Monedas
 Currency.insert_all([
