@@ -18,4 +18,11 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # Currencies
+  resources :currencies, only: [:index, :show]
+
+  # Wallets
+  resources :wallets, only: [:index, :show]
+
 end

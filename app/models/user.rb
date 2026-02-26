@@ -1,10 +1,18 @@
 class User < ApplicationRecord
   has_secure_password
 
-  before_validation :generate_username, on: :create
+  # Relaciones
+  has_many :wallets, dependent: :destroy
+  has_many :currencies, through: :wallets
 
+  # Callbacks
+  before_validation :generate_username, on: :create
+  after_create :create_initial_wallets
+
+  # Enums
   enum :status, { active: 0, suspended: 1, blocked: 2 }
 
+  # Validaciones
   validates :email, 
     presence: true,
     uniqueness: true,
@@ -23,9 +31,10 @@ class User < ApplicationRecord
   validates :last_name,
     presence: true,
     length: { maximum: 100 }
-
+  
   private
-
+    
+  # Generacion de username
   def generate_username
     return if username.present?
 
@@ -39,5 +48,20 @@ class User < ApplicationRecord
     end
 
     self.username = candidate
+  end
+
+  # Creación automática de las wallets
+  def create_initial_wallets
+    required_codes = %w[USD CLP BTC USDC USDT]
+
+    currencies = Currency.where(code: required_codes)
+
+    currencies.find_each do |currency|
+      Wallet.create!(
+        user: self,
+        currency: currency,
+        balance: 0
+      )
+    end
   end
 end

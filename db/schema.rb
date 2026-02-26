@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_24_193257) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_24_201319) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,10 +22,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_24_193257) do
     t.integer "precision", default: 2, null: false
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_currencies_on_code", unique: true
-    t.check_constraint "currency_type::text = ANY (ARRAY['FIAT'::character varying, 'CRYPTO'::character varying]::text[])", name: "currency_type_check"
+    t.check_constraint "currency_type::text = ANY (ARRAY['FIAT'::character varying::text, 'CRYPTO'::character varying::text])", name: "currency_type_check"
   end
 
-  create_table "transactions", force: :cascade do |t|
+  create_table "currency_exchanges", force: :cascade do |t|
     t.decimal "amount_from", precision: 20, scale: 8, null: false
     t.decimal "amount_to", precision: 20, scale: 8, null: false
     t.datetime "created_at", null: false
@@ -35,13 +35,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_24_193257) do
     t.bigint "to_currency_id", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
-    t.index ["created_at"], name: "index_transactions_on_created_at"
-    t.index ["from_currency_id"], name: "index_transactions_on_from_currency_id"
-    t.index ["status"], name: "index_transactions_on_status"
-    t.index ["to_currency_id"], name: "index_transactions_on_to_currency_id"
-    t.index ["user_id"], name: "index_transactions_on_user_id"
+    t.index ["created_at"], name: "index_currency_exchanges_on_created_at"
+    t.index ["from_currency_id"], name: "index_currency_exchanges_on_from_currency_id"
+    t.index ["status"], name: "index_currency_exchanges_on_status"
+    t.index ["to_currency_id"], name: "index_currency_exchanges_on_to_currency_id"
+    t.index ["user_id"], name: "index_currency_exchanges_on_user_id"
     t.check_constraint "amount_from > 0::numeric AND amount_to > 0::numeric", name: "amount_positive_check"
-    t.check_constraint "status::text = ANY (ARRAY['PENDING'::character varying, 'COMPLETED'::character varying, 'REJECTED'::character varying]::text[])", name: "transaction_status_check"
+    t.check_constraint "status::text = ANY (ARRAY['PENDING'::character varying::text, 'COMPLETED'::character varying::text, 'REJECTED'::character varying::text])", name: "transaction_status_check"
   end
 
   create_table "users", force: :cascade do |t|
@@ -70,9 +70,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_24_193257) do
     t.check_constraint "balance >= 0::numeric", name: "wallet_balance_non_negative"
   end
 
-  add_foreign_key "transactions", "currencies", column: "from_currency_id"
-  add_foreign_key "transactions", "currencies", column: "to_currency_id"
-  add_foreign_key "transactions", "users", on_delete: :cascade
+  add_foreign_key "currency_exchanges", "currencies", column: "from_currency_id"
+  add_foreign_key "currency_exchanges", "currencies", column: "to_currency_id"
+  add_foreign_key "currency_exchanges", "users", on_delete: :cascade
   add_foreign_key "wallets", "currencies", on_delete: :restrict
   add_foreign_key "wallets", "users", on_delete: :cascade
 end

@@ -12,7 +12,7 @@ class Auth::RegistrationsController < ApplicationController
         status: :created,
         data: {
           token: token,
-          user: user.slice(:id, :email, :username, :first_name, :last_name)
+          # user: user.slice(:id, :email, :username, :first_name, :last_name)
         }
       )
       render_response(response, :created)
@@ -36,7 +36,8 @@ class Auth::RegistrationsController < ApplicationController
       :password_confirmation,
       :first_name,
       :last_name,
-      :birth_date
+      :birth_date,
+      :currency_id
     )
   end
 end

@@ -7,6 +7,10 @@ module AuthorizationHandler
 
   private
 
+  def current_user
+    @current_user
+  end
+
   def authorize_request
     header = request.headers['Authorization']
     return render_unauthorized unless header&.start_with?("Bearer ")
