@@ -1,14 +1,16 @@
+require 'ostruct'
+
 module Exchange
   class CreateExchange
     def initialize(user:, params:)
       @user = user
       @from_wallet = user.wallets.find(params[:from_wallet_id])
       @to_wallet = user.wallets.find(params[:to_wallet_id])
-      @amount = BigDecimal(params[:amount])
+      @amount = BigDecimal(params[:amount].to_s)
     end
 
     def call
-      return failure("Wallet origen y destino no pueden ser iguales") if same_wallet?
+      return failure("Monedas origen y destino no pueden ser iguales") if same_wallet?
       return failure("Saldo insuficiente") if insufficient_balance?
 
       rate = fetch_rate
@@ -47,7 +49,10 @@ module Exchange
     end
 
     def calculate_amount(rate)
-      (@amount * rate).round(@to_wallet.currency.precision)
+      # (@amount * rate).round(@to_wallet.currency.precision)
+      raw_amount = @amount * rate
+      precision  = @to_wallet.currency.precision
+      raw_amount.round(precision, BigDecimal::ROUND_DOWN)
     end
 
     def success(data)

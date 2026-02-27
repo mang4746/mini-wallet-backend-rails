@@ -28,7 +28,8 @@ class WalletsController < ApplicationController
           id: wallet.currency.id,
           code: wallet.currency.code,
           name: wallet.currency.name,
-          currency_type: wallet.currency.currency_type
+          currency_type: wallet.currency.currency_type,
+          precision: wallet.currency.precision
         }
       }
     end

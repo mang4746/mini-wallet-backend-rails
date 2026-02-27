@@ -12,7 +12,7 @@ module Exchange
         render_response(
           HttpResponse.success(
             message: "Exchange creado en estado pending",
-            data: result.data,
+            data: Exchange::CurrencyExchangeSerializer.new(result.data).as_json,
             status: :created
           ),
           :created
