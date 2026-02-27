@@ -20,6 +20,9 @@ class WalletsController < ApplicationController
                        .where(currencies: { currency_type: params[:currency_type] })
     end
 
+    wallets = wallets.joins(:currency)
+                   .order("currencies.currency_type DESC, currencies.code ASC")
+
     data = wallets.map do |wallet|
       {
         id: wallet.id,
