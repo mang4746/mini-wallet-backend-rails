@@ -6,7 +6,10 @@ module Exchange
       @user = user
       @from_wallet = user.wallets.find(params[:from_wallet_id])
       @to_wallet = user.wallets.find(params[:to_wallet_id])
-      @amount = BigDecimal(params[:amount].to_s)
+
+      raw_amount = BigDecimal(params[:amount].to_s)
+      precision  = @from_wallet.currency.precision
+      @amount = raw_amount.round(precision, BigDecimal::ROUND_DOWN)
     end
 
     def call
