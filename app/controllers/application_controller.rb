@@ -1,6 +1,6 @@
 class ApplicationController < ActionController::API
   
-  include ResponseHandler
   include AuthorizationHandler
-
+  include ResponseHandler
+  include PaginationHandler
 end

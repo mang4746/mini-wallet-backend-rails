@@ -27,7 +27,7 @@ Rails.application.routes.draw do
 
   # Exchanges
   namespace :exchange do
-    resources :exchanges, only: [:create] do
+    resources :exchanges, only: [:index, :create] do
       member do
         patch :confirm
         patch :reject

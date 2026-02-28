@@ -1,6 +1,27 @@
 module Exchange
   class ExchangesController < ApplicationController
 
+    # GET /exchange/exchanges
+    def index
+      result = ::Exchange::ListExchanges.new(
+        user: current_user,
+        params: params
+      ).call
+
+      exchanges = result.data
+
+      render_response(
+        HttpResponse.success(
+          message: "Listado de intercambios",
+          data: exchanges.map do |exchange|
+            Exchange::CurrencyExchangeSerializer.new(exchange).as_json
+          end,
+          meta: { pagination: pagination_meta(exchanges) }
+        ),
+        :ok
+      )
+    end
+
     # POST /exchange/exchanges
     def create
       result = ::Exchange::CreateExchange.new(

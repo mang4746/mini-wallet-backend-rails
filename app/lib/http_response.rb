@@ -1,12 +1,13 @@
 class HttpResponse
-  attr_reader :success, :code, :message, :data, :errors
+  attr_reader :success, :code, :message, :data, :errors, :meta
 
-  def initialize(success:, code:, message:, data: nil, errors: nil)
+  def initialize(success:, code:, message:, data: nil, errors: nil, meta: nil)
     @success = success
-    @code = code
+    @code    = code
     @message = message
-    @data = data
-    @errors = errors
+    @data    = data
+    @errors  = errors
+    @meta    = meta
   end
 
   def as_json(*)
@@ -15,18 +16,18 @@ class HttpResponse
       code: code,
       message: message,
       data: data,
+      meta: meta,
       errors: errors
     }.compact
   end
 
-  # Métodos tipo factory
-
-  def self.success(data: nil, message: "OK", status: :ok)
+  def self.success(data: nil, message: "OK", status: :ok, meta: nil)
     new(
       success: true,
       code: Rack::Utils::SYMBOL_TO_STATUS_CODE[status],
       message: message,
-      data: data
+      data: data,
+      meta: meta
     )
   end
 

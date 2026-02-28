@@ -12,6 +12,7 @@ module Exchange
         rate: @exchange.rate,
         status: @exchange.status,
         created_at: @exchange.created_at,
+        updated_at: @exchange.updated_at,
         from_wallet: wallet_json(@exchange.from_wallet),
         to_wallet: wallet_json(@exchange.to_wallet)
       }
