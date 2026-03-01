@@ -248,3 +248,23 @@ Si es primera vez que levantas el proyecto debes correr:
 
     docker compose run web rails db:migrate
     docker compose run web rails db:seed
+
+## Usuarios Demo
+
+Después de ejecutar:
+
+    rails db:seed
+
+Se crean automáticamente los siguientes usuarios de prueba:
+
+    #Usuario 1
+    Email: miguel@example.com  
+    Username: miguel
+    #Usuario 2
+    Email: maria@example.com  
+    Username: maria
+    #Usuario 3
+    Email: pepito@example.com  
+    Username: pepito
+    
+    Password para todos: Wallet-2026
