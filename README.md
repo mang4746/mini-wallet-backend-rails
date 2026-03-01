@@ -168,7 +168,7 @@ Se aplica separación clara por dominios (`exchange`, `auth`, `pricing`, etc.).
 
 **1. Clonar repositorio**
 
-    git clone <repo>  
+    git clone https://gitlab.com/app-mini-wallet/mini-wallet-backend-rails.git 
     cd mini-wallet-backend-rails
 
 **2. Instalar dependencias**
@@ -210,7 +210,7 @@ Configurar:
 
 **2.  Clonar repositorio**
 
-    git clone <repo>  
+    git clone https://gitlab.com/app-mini-wallet/mini-wallet-backend-rails.git 
     cd mini-wallet-backend-rails
 
 **5.  Generar SECRET_KEY_BASE (OBLIGATORIO en producción)**
