@@ -198,3 +198,53 @@ Configurar:
 **5. Ejecutar servidor**
 
     rails server
+
+
+
+## Setup – Entorno Production (DOCKER)
+
+**1. Verificar instalación:**
+
+    docker --version  
+    docker compose version
+
+**2.  Clonar repositorio**
+
+    git clone <repo>  
+    cd mini-wallet-backend-rails
+
+**5.  Generar SECRET_KEY_BASE (OBLIGATORIO en producción)**
+
+    rails secret
+
+
+Y colocarlo en docker-compose.yml:
+
+    SECRET_KEY_BASE=valor_generado
+
+**6.  Configuración docker-compose.yml**
+    
+Debes modificar estas variables según tu entorno real:
+
+    POSTGRES_USER  
+    POSTGRES_PASSWORD  
+    POSTGRES_DB  
+    DATABASE_URL  
+    SECRET_KEY_BASE  
+    JWT_SECRET  
+    PRICING_API_URL
+
+**7.  Construir y levantar el entorno producción**
+
+    docker compose up --build -d
+
+La app quedará disponible en:
+
+    http://localhost:3000
+
+**8.  Ejecutar migraciones en Producción**
+    
+Si es primera vez que levantas el proyecto debes correr:
+
+    docker compose run web rails db:migrate
+    docker compose run web rails db:seed
