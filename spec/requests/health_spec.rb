@@ -1,11 +1,11 @@
 require 'rails_helper'
 
-RSpec.describe "Healths", type: :request do
-  describe "GET /index" do
+RSpec.describe "Health", type: :request do
+  describe "GET /health" do
     it "returns http success" do
-      get "/health/index"
-      expect(response).to have_http_status(:success)
+      get "/health"
+
+      expect(response).to have_http_status(:ok)
     end
   end
-
 end

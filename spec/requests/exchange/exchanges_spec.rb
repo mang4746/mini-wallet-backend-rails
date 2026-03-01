@@ -1,11 +1,11 @@
-require 'rails_helper'
-
 RSpec.describe "Exchange::Exchanges", type: :request do
-  describe "GET /show" do
-    it "returns http success" do
-      get "/exchange/exchanges/show"
-      expect(response).to have_http_status(:success)
+  let!(:user) { create_user }
+
+  describe "GET /exchange/exchanges" do
+    it "returns exchanges list" do
+      get "/exchange/exchanges", headers: auth_headers(user)
+
+      expect(response).to have_http_status(:ok)
     end
   end
-
 end

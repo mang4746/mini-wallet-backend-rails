@@ -37,6 +37,7 @@ class User < ApplicationRecord
   # Generacion de username
   def generate_username
     return if username.present?
+    return if email.blank?
 
     base = email.split('@').first.gsub(/[^a-zA-Z0-9_]/, '')
     candidate = base

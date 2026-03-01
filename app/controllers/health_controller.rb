@@ -1,4 +1,6 @@
 class HealthController < ApplicationController
+  skip_before_action :authorize_request
+
   def index
     response = HttpResponse.success(
         message: "MiniWallet API en ejecución",
