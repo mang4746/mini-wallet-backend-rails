@@ -4,9 +4,7 @@ module Auth
       response = HttpResponse.success(
         message: "Usuario autenticado",
         status: :ok,
-        data: {
-          user: current_user_payload
-        }
+        data: current_user_payload
       )
   
       render_response(response, :ok)
