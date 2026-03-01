@@ -1,24 +1,200 @@
-# README
+# Vita Wallet – Fullstack Technical Test
+![Ruby](https://img.shields.io/badge/Ruby-3.4-red?logo=ruby&logoColor=white)  
+![Rails](https://img.shields.io/badge/Rails-8.1.2-cc0000?logo=rubyonrails&logoColor=white)  
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)  
+![JWT](https://img.shields.io/badge/Auth-JWT-black?logo=jsonwebtokens&logoColor=white)  
+![RSpec](https://img.shields.io/badge/Test-RSpec-red?logo=rspec&logoColor=white)  
+![Docker](https://img.shields.io/badge/Deploy-Docker-2496ED?logo=docker&logoColor=white)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Mini aplicación tipo wallet que permite:
+-   Registro y login
+-   Visualización de balances (FIAT y CRYPTO)
+-   Consulta de precios
+-   Simulación y confirmación de exchanges
+-   Historial de transacciones con paginación y filtros
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+-   **Ruby on Rails 8**
+-   **PostgreSQL**
+-   Autenticación con **JWT**
+-   Paginación con **Kaminari**
+-   Testing con **RSpec**
+-   Cache con `Rails.cache`
+-   Variables de entorno con **dotenv**
+-   Manejo de CORS con `rack-cors`
 
-* System dependencies
+## Autenticación
 
-* Configuration
+Se implementa autenticación basada en **JWT (JSON Web Tokens)**:
+-   Login genera un token firmado.
+-   El token debe enviarse en los headers:
+ `Authorization: Bearer <token>`
+-   Los endpoints están protegidos mediante un `before_action :authorize_request`.
+-   El endpoint `/health` es público.
 
-* Database creation
+El servicio encargado de generar y validar tokens es: 
 
-* Database initialization
+    app/services/json_web_token.rb
 
-* How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
+## Arquitectura Backend
 
-* Deployment instructions
+El backend sigue una arquitectura basada en:
 
-* ...
+**1. Controllers delgados**
+
+Solo reciben request y delegan lógica a services.
+
+**2. Service Layer**
+
+Toda la lógica de negocio vive en:
+
+    app/services/exchange/
+
+Ejemplo:
+-   `CreateExchange`
+-   `ConfirmExchange`
+-   `RejectExchange`
+-   `ListExchanges`
+
+Esto permite:
+-   Separación de responsabilidades
+-   Testing aislado
+-   Código más mantenible
+
+**3. Serializers**
+
+Se utiliza un serializer específico para exchanges:
+
+    app/serializers/exchange/currency_exchange_serializer.rb
+
+Para controlar exactamente qué se expone al frontend.
+
+**4. Manejo estandarizado de respuestas**
+
+Todas las respuestas del backend siguen un formato unificado mediante:
+
+    app/lib/http_response.rb
+
+Ejemplo de respuesta exitosa:
+
+    {  
+     "success": true,  
+     "code": 200,  
+     "message": "OK",  
+     "data": {...}  
+    }
+
+Ejemplo de error:
+
+    {  
+     "success": false,  
+     "code": 422,  
+     "message": "Saldo insuficiente",  
+     "errors": null  
+    }
+
+Esto permite:
+-   Manejo consistente de errores
+-   Mejor integración frontend
+-   Testing más claro
+
+## Exchange (Core del proyecto)
+
+El flujo del exchange está dividido en 3 servicios:
+-   `CreateExchange` → crea exchange en estado `pending`
+-   `ConfirmExchange` → mueve balances y marca como `completed`
+-   `RejectExchange` → marca como `rejected`
+
+Estados soportados:
+-   `pending`
+-   `completed`
+-   `rejected`
+
+Se validan:
+-   Balance suficiente
+-   Precisión decimal según moneda
+-   Monedas distintas
+-   Transacciones dentro de una transacción DB
+    
+## Integración API Externa (Pricing)
+
+El proyecto consulta precios en tiempo real desde una API externa.
+Servicio responsable:
+
+    app/services/pricing/price_provider.rb
+
+### Cache Implementado
+
+Se utiliza `Rails.cache` para evitar llamadas innecesarias:
+
+    Rails.cache.fetch("pricing_rates", expires_in:  5.minute) do  
+      response  =  Net::HTTP.get(URI(API_URL))  
+      JSON.parse(response)  
+    end
+
+Esto:
+-   Reduce carga externa
+-   Mejora performance
+-   Evita depender constantemente del API externo
+    
+
+## Testing
+
+Se utilizó **RSpec**.
+Tipos de tests implementados:
+-   Model specs
+-   Service specs (especial foco en Exchange)
+-   Request specs (endpoints protegidos y flujos reales)
+
+Para correr los tests:
+
+    bundle exec rspec
+
+
+## Estructura Principal Backend
+
+    app/  
+     ├── controllers/  
+     ├── models/  
+     ├── services/  
+     ├── serializers/  
+     ├── lib/
+
+Se aplica separación clara por dominios (`exchange`, `auth`, `pricing`, etc.).
+
+##  Setup – Entorno Development
+
+**1. Clonar repositorio**
+
+    git clone <repo>  
+    cd mini-wallet-backend-rails
+
+**2. Instalar dependencias**
+
+    bundle install
+
+**3. Variables de entorno**
+
+Copiar archivo:
+
+    cp .env.example .env
+
+Configurar:
+
+    PORT=3000
+    FRONTEND_URL=http://frontend.com
+    PRICING_API_URL=https://api.de.precios.com
+    JWT_SECRET=mi_clave_super_segura
+    JWT_EXPIRATION=2h
+
+**4.  Base de datos**
+
+    rails db:create  
+    rails db:migrate  
+    rails db:seed    
+
+**5. Ejecutar servidor**
+
+    rails server
