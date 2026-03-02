@@ -293,3 +293,8 @@ Se crean automáticamente los siguientes usuarios de prueba:
     Username: pepito
     
     Password para todos: Wallet-2026
+
+
+## Deploy Demo Backend
+
+Se puede visualizar en [mini-wallet-backend](https://mini-wallet-backend-rails.onrender.com/health) 
