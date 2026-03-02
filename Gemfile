@@ -59,4 +59,7 @@ group :development, :test do
 
    # Testing
   gem 'rspec-rails'
+
+  # API Documentación
+  gem 'rswag'
 end

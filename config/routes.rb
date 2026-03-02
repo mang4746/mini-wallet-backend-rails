@@ -40,4 +40,8 @@ Rails.application.routes.draw do
   #   patch "exchanges/:id/confirm", to: "exchanges#confirm"
   #   patch "exchanges/:id/reject", to: "exchanges#reject"
   # end
+
+  # API Documentación
+  mount Rswag::Ui::Engine => '/api-docs'
+  mount Rswag::Api::Engine => '/api-docs'
 end
