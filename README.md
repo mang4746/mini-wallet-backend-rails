@@ -207,7 +207,7 @@ Copiar archivo:
 Configurar:
 
     PORT=3000
-    FRONTEND_URL=http://frontend.com
+    FRONTEND_URL=http://localhost:5173
     PRICING_API_URL=https://api.de.precios.com
     JWT_SECRET=mi_clave_super_segura
     JWT_EXPIRATION=2h
