@@ -1,17 +1,27 @@
-# Vita Wallet – Fullstack Technical Test
-![Ruby](https://img.shields.io/badge/Ruby-3.4-red?logo=ruby&logoColor=white)  
-![Rails](https://img.shields.io/badge/Rails-8.1.2-cc0000?logo=rubyonrails&logoColor=white)  
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)  
-![JWT](https://img.shields.io/badge/Auth-JWT-black?logo=jsonwebtokens&logoColor=white)  
-![RSpec](https://img.shields.io/badge/Test-RSpec-red?logo=rspec&logoColor=white)  
+# Mini Wallet Backend – Ruby on Rails
+
+![Ruby](https://img.shields.io/badge/Ruby-3.4-red?logo=ruby&logoColor=white)
+
+![Rails](https://img.shields.io/badge/Rails-8.1.2-cc0000?logo=rubyonrails&logoColor=white)
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)
+
+![JWT](https://img.shields.io/badge/Auth-JWT-black?logo=jsonwebtokens&logoColor=white)
+
+![RSpec](https://img.shields.io/badge/Test-RSpec-red?logo=rspec&logoColor=white)
+
 ![Docker](https://img.shields.io/badge/Deploy-Docker-2496ED?logo=docker&logoColor=white)
 
-Mini aplicación tipo wallet que permite:
--   Registro y login
--   Visualización de balances (FIAT y CRYPTO)
--   Consulta de precios
--   Simulación y confirmación de exchanges
--   Historial de transacciones con paginación y filtros
+Mini Wallet Backend es una API REST desarrollada en Ruby on Rails que gestiona la lógica de negocio para una aplicación tipo wallet cripto/fiat, el cual permite:
+
+- Registro y login
+- Visualización de balances (FIAT y CRYPTO)
+- Consulta de precios
+- Simulación y confirmación de exchanges
+- Historial de transacciones con paginación y filtros
+
+Esta API es consumida por el frontend desarrollado en React: `https://gitlab.com/app-mini-wallet/mini-wallet-frontend-react`
+
 
 ## Stack
 
@@ -163,6 +173,19 @@ Para correr los tests:
      ├── lib/
 
 Se aplica separación clara por dominios (`exchange`, `auth`, `pricing`, etc.).
+
+
+## Decisiones Técnicas
+
+1. Arquitectura basada en **Service Layer** para separar lógica de negocio de controllers.
+2. Flujo de Exchange dividido en servicios independientes (Create, Confirm, Reject).
+3. Uso de **transacciones DB** para garantizar consistencia financiera.
+4. Autenticación **JWT stateless** para desacoplar frontend y backend.
+5. Formato de respuesta unificado para consistencia en la API.
+6. Uso de **serializers** para controlar el contrato expuesto.
+7. Implementación de **cache** para optimizar consultas de pricing.
+8. Testing en múltiples niveles: models, services y requests.
+
 
 ##  Setup – Entorno Development
 
