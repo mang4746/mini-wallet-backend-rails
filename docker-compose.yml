@@ -1,33 +1,36 @@
+version: "3.9"
 
 services:
   db:
-    image: postgres:15
+    image: postgres:16
+    container_name: mini_wallet_db
     restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: mini_wallet_backend_rails_production
+      POSTGRES_DB: mini_wallet_production
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
 
   web:
     build: .
+    container_name: mini_wallet_api
     restart: always
     depends_on:
       - db
-    ports:
-      - "3000:80"
     environment:
       RAILS_ENV: production
-      DATABASE_URL: postgres://postgres:postgres@db:5432/mini_wallet_backend_rails_production
+      DATABASE_URL: postgres://postgres:postgres@db:5432/mini_wallet_production
       SECRET_KEY_BASE: valor_generado
-      FRONTEND_URL: http://frontend.com
-      PRICING_API_URL: https://api.de.precios.com
+      FRONTEND_URL: http://localhost:8080
+      PRICING_API_URL: https://api.stage.vitawallet.io/api/prices_quote
       JWT_SECRET: mi_clave_super_segura
       JWT_EXPIRATION: 2h
-    volumes:
-      - storage:/rails/storage
+    ports:
+      - "3000:80"
+    command: ./bin/thrust ./bin/rails server
 
 volumes:
   postgres_data:
-  storage:

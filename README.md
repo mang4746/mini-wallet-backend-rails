@@ -236,7 +236,7 @@ Configurar:
     git clone https://gitlab.com/app-mini-wallet/mini-wallet-backend-rails.git 
     cd mini-wallet-backend-rails
 
-**5.  Generar SECRET_KEY_BASE (OBLIGATORIO en producción)**
+**5.  Generar SECRET_KEY_BASE**
 
     rails secret
 
@@ -254,8 +254,10 @@ Debes modificar estas variables según tu entorno real:
     POSTGRES_DB  
     DATABASE_URL  
     SECRET_KEY_BASE  
-    JWT_SECRET  
+    FRONTEND_URL
     PRICING_API_URL
+    JWT_SECRET
+    JWT_EXPIRATION
 
 **7.  Construir y levantar el entorno producción**
 
@@ -264,13 +266,6 @@ Debes modificar estas variables según tu entorno real:
 La app quedará disponible en:
 
     http://localhost:3000
-
-**8.  Ejecutar migraciones en Producción**
-    
-Si es primera vez que levantas el proyecto debes correr:
-
-    docker compose run web rails db:migrate
-    docker compose run web rails db:seed
 
 ## Usuarios Demo
 
