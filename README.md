@@ -267,6 +267,13 @@ La app quedará disponible en:
 
     http://localhost:3000
 
+**8.  Ejecutar migraciones en Producción**
+    
+Si es primera vez que levantas el proyecto o no se ejecutaron las migraciones y sedeers debes correr:
+
+    docker compose run web rails db:migrate
+    docker compose run web rails db:seed
+
 ## Usuarios Demo
 
 Después de ejecutar:
