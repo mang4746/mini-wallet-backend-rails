@@ -1,4 +1,5 @@
 # Mini Wallet Backend – Ruby on Rails
+Por: [mang4746](https://gitlab.com/mang4746)
 
 ![Ruby](https://img.shields.io/badge/Ruby-3.4-red?logo=ruby&logoColor=white)
 
